@@ -1,0 +1,281 @@
+/* Thème fixe : carbone, vert pour agir, papier pour les plans. */
+:root {
+  --paper: #0c100f;
+  --panel: #151c1a;
+  --line: #303d38;
+  --muted: #acbab3;
+  --orange: #57d5aa;
+  color: #f0f3ee;
+}
+.command-header {
+  background: #101613;
+}
+.command-link {
+  font-size: 14px;
+}
+.command-link.active {
+  color: #80e5c0;
+  background: #182720;
+}
+.command-link:hover {
+  background: #1d2b24;
+}
+.brand {
+  width: auto;
+  margin-right: 20px;
+}
+.preview-banner {
+  color: #b1bdb6;
+  background: transparent;
+  border-color: var(--line);
+}
+.preview-banner button,
+.inline-link {
+  color: #80e5c0;
+}
+.button:not(.secondary) {
+  color: #091b13;
+  background: #57d5aa;
+  border-color: #57d5aa;
+}
+.button:not(.secondary):hover {
+  background: #81e7c2;
+}
+.button.secondary {
+  background: #1b2922;
+  border-color: #4b6b5b;
+  color: #e0ece4;
+}
+.button:disabled {
+  opacity: 1;
+  color: #a4b4ab;
+  background: #222e27;
+  border-color: #415549;
+  cursor: not-allowed;
+}
+.section-nav {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 25px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.section-nav a {
+  padding: 12px 16px;
+  color: #b7c5bc;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+.section-nav a[aria-current] {
+  color: #80e5c0;
+  border-bottom-color: #57d5aa;
+}
+.section-nav a:hover {
+  color: #fff;
+  background: #1b2721;
+}
+.simple-home .world-masthead {
+  height: clamp(145px, 8vw, 205px);
+  border-radius: 6px;
+  border: 1px solid #3d4d43;
+}
+.simple-home .masthead-copy {
+  padding: 22px 30px;
+}
+.simple-home .masthead-chapter {
+  margin-bottom: 10px;
+  color: #d9c6a5;
+}
+.simple-home .masthead-copy h1 {
+  font-size: clamp(25px, 1.6vw, 40px);
+  margin-bottom: 9px;
+}
+.simple-home .masthead-copy p {
+  font-size: 14px;
+}
+.home-explorations {
+  margin-top: 30px;
+}
+.simple-home .home-section-heading {
+  margin-bottom: 18px;
+  align-items: center;
+}
+.simple-home .home-section-heading h2 {
+  margin: 0;
+  font-size: clamp(21px, 1.2vw, 28px);
+}
+.simple-home .home-section-heading p {
+  margin: 7px 0 0;
+  color: #acbab3;
+  font-size: 13px;
+}
+.compact-slots {
+  gap: 18px;
+}
+.compact-slots .exploration-slot {
+  background: #151e19;
+  padding: 20px 24px;
+  border: 1px solid #3c5145;
+  border-top: 3px solid #579b79;
+  border-radius: 6px;
+}
+.compact-slots .exploration-slot header {
+  padding: 0;
+  margin: 0 0 16px;
+  border: 0;
+}
+.compact-slots .exploration-slot h2 {
+  font-size: 18px;
+}
+.compact-slots .exploration-slot header > span {
+  color: #b8c9bc;
+}
+.compact-slots .exploration-slot > label {
+  font-size: 12px;
+  color: #b5c6bb;
+}
+.compact-slots .exploration-slot select {
+  background: #202d25;
+  border-color: #526b5a;
+  color: #eef4ed;
+}
+.compact-slots .exploration-estimate {
+  padding: 17px 0;
+}
+.compact-slots .exploration-estimate > span {
+  color: #bccdc1;
+  font-size: 12px;
+}
+.compact-slots .exploration-estimate > strong {
+  color: #a0ebbf;
+  font-size: 30px;
+  margin: 5px 0;
+}
+.compact-slots .exploration-estimate > small {
+  color: #aebeb3;
+  font-size: 11px;
+}
+.simple-home .exploration-footnote {
+  color: #aab9af;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.simple-home .home-section {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.craft-card,
+.resource-game-card,
+.project-game-card {
+  background: #151c19;
+  border-color: #3c4b42;
+}
+.craft-card:hover,
+.craft-card.selected {
+  border-color: #79b594;
+}
+.craft-card-title h3 {
+  color: #f0f3ee;
+}
+.home-project-strip {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.4fr) auto;
+  gap: 35px;
+  align-items: center;
+  padding: 24px 0;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.home-project-strip h2 {
+  font-size: 23px;
+  margin: 0;
+}
+.home-project-strip .project-materials {
+  margin: 0;
+}
+.home-project-strip .section-label {
+  color: #b5cbb9;
+}
+.home-craft-cards {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 1200px) {
+  .home-craft-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-project-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-project-strip > .button {
+    justify-self: start;
+  }
+}
+@media (max-width: 760px) {
+  .simple-home .home-section-heading {
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .compact-slots {
+    gap: 12px;
+  }
+  .compact-slots .exploration-slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 20px;
+    padding: 17px;
+  }
+  .compact-slots .exploration-slot header {
+    grid-column: 1 / -1;
+    margin-bottom: 12px;
+  }
+  .compact-slots .exploration-slot label {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .compact-slots .exploration-slot select {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    min-width: 0;
+  }
+  .compact-slots .exploration-estimate {
+    grid-column: 2;
+    grid-row: 2 / 5;
+    padding: 0;
+  }
+  .compact-slots .exploration-estimate > strong {
+    font-size: 26px;
+  }
+  .compact-slots .exploration-slot > .button {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+    min-height: 38px;
+  }
+  .home-craft-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-project-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .simple-home .masthead-copy {
+    padding: 20px;
+  }
+  .section-nav {
+    gap: 0;
+  }
+  .section-nav a {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .home-craft-cards {
+    grid-template-columns: 1fr;
+  }
+  .compact-slots .exploration-slot {
+    gap: 0 12px;
+  }
+}

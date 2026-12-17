@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "rules": {
+    "slots": 3,
+    "minMinutes": 30,
+    "maxMinutes": 1440,
+    "stepMinutes": 30,
+    "basePerHour": 12,
+    "durationBonusPerHourBp": 200,
+    "durationBonusCapHours": 8,
+    "worldBonusCapBp": 3000
+  },
+  "resources": [
+    {
+      "id": "wood",
+      "name": "Bois brut",
+      "family": "Bois et matériaux forestiers",
+      "unitSingular": "bûche",
+      "unitPlural": "bûches",
+      "weight": 8,
+      "uses": ["Planches", "Structures", "Traîneau"]
+    },
+    {
+      "id": "branches",
+      "name": "Branches",
+      "family": "Bois et matériaux forestiers",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 8,
+      "uses": ["Manches d’outils", "Foyer", "Supports"]
+    },
+    {
+      "id": "bark",
+      "name": "Écorce",
+      "family": "Bois et matériaux forestiers",
+      "unitSingular": "morceau",
+      "unitPlural": "morceaux",
+      "weight": 4,
+      "uses": ["Cordages", "Récipients", "Isolation"]
+    },
+    {
+      "id": "resin",
+      "name": "Résine naturelle",
+      "family": "Bois et matériaux forestiers",
+      "unitSingular": "portion",
+      "unitPlural": "portions",
+      "weight": 2,
+      "uses": ["Colle", "Étanchéité", "Torches"]
+    },
+    {
+      "id": "stone",
+      "name": "Pierre",
+      "family": "Roches et sols",
+      "unitSingular": "bloc",
+      "unitPlural": "blocs",
+      "weight": 8,
+      "uses": ["Outils", "Foyers", "Constructions"]
+    },
+    {
+      "id": "flint",
+      "name": "Silex",
+      "family": "Roches et sols",
+      "unitSingular": "éclat",
+      "unitPlural": "éclats",
+      "weight": 4,
+      "uses": ["Lames", "Outils tranchants", "Allume-feu"]
+    },
+    {
+      "id": "clay",
+      "name": "Argile",
+      "family": "Roches et sols",
+      "unitSingular": "motte",
+      "unitPlural": "mottes",
+      "weight": 4,
+      "uses": ["Poterie", "Briques", "Four"]
+    },
+    {
+      "id": "sand",
+      "name": "Sable",
+      "family": "Roches et sols",
+      "unitSingular": "portion",
+      "unitPlural": "portions",
+      "weight": 4,
+      "uses": ["Verre", "Mortier", "Construction"]
+    },
+    {
+      "id": "gravel",
+      "name": "Gravier",
+      "family": "Roches et sols",
+      "unitSingular": "portion",
+      "unitPlural": "portions",
+      "weight": 4,
+      "uses": ["Drainage", "Fondations"]
+    },
+    {
+      "id": "limestone",
+      "name": "Calcaire",
+      "family": "Roches et sols",
+      "unitSingular": "bloc",
+      "unitPlural": "blocs",
+      "weight": 2,
+      "uses": ["Chaux", "Mortier", "Construction"]
+    },
+    {
+      "id": "quartz",
+      "name": "Quartz",
+      "family": "Roches et sols",
+      "unitSingular": "cristal",
+      "unitPlural": "cristaux",
+      "weight": 1,
+      "uses": ["Abrasifs", "Outils de précision", "Verre"]
+    },
+    {
+      "id": "plant-fibers",
+      "name": "Fibres végétales",
+      "family": "Végétaux sauvages",
+      "unitSingular": "botte",
+      "unitPlural": "bottes",
+      "weight": 8,
+      "uses": ["Cordes", "Fils", "Paniers"]
+    },
+    {
+      "id": "reeds",
+      "name": "Roseaux",
+      "family": "Végétaux sauvages",
+      "unitSingular": "tige",
+      "unitPlural": "tiges",
+      "weight": 4,
+      "uses": ["Paniers", "Nattes", "Toitures"]
+    },
+    {
+      "id": "dry-grass",
+      "name": "Herbes sèches naturelles",
+      "family": "Végétaux sauvages",
+      "unitSingular": "botte",
+      "unitPlural": "bottes",
+      "weight": 8,
+      "uses": ["Allume-feu", "Paillasse", "Isolation"]
+    },
+    {
+      "id": "vines",
+      "name": "Lianes",
+      "family": "Végétaux sauvages",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 4,
+      "uses": ["Liens", "Pièges", "Attaches"]
+    },
+    {
+      "id": "wild-seeds",
+      "name": "Graines sauvages",
+      "family": "Végétaux sauvages",
+      "unitSingular": "poignée",
+      "unitPlural": "poignées",
+      "weight": 4,
+      "uses": ["Semis", "Farine", "Préparation alimentaire"]
+    },
+    {
+      "id": "wild-berries",
+      "name": "Baies sauvages",
+      "family": "Végétaux sauvages",
+      "unitSingular": "poignée",
+      "unitPlural": "poignées",
+      "weight": 4,
+      "uses": ["Nourriture préparée", "Teintures"]
+    },
+    {
+      "id": "mushrooms",
+      "name": "Champignons",
+      "family": "Végétaux sauvages",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 2,
+      "uses": ["Nourriture préparée", "Pigments"]
+    },
+    {
+      "id": "aromatic-plants",
+      "name": "Plantes aromatiques",
+      "family": "Végétaux sauvages",
+      "unitSingular": "botte",
+      "unitPlural": "bottes",
+      "weight": 2,
+      "uses": ["Infusions", "Préparations", "Teintures"]
+    },
+    {
+      "id": "fresh-water",
+      "name": "Eau douce",
+      "family": "Eau et milieux aquatiques",
+      "unitSingular": "litre",
+      "unitPlural": "litres",
+      "weight": 8,
+      "uses": ["Poterie", "Préparations", "Agriculture"]
+    },
+    {
+      "id": "raw-salt",
+      "name": "Sel brut",
+      "family": "Eau et milieux aquatiques",
+      "unitSingular": "portion",
+      "unitPlural": "portions",
+      "weight": 2,
+      "uses": ["Conservation", "Saumure"]
+    },
+    {
+      "id": "shells",
+      "name": "Coquillages",
+      "family": "Eau et milieux aquatiques",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 2,
+      "uses": ["Parures", "Outils", "Poudre calcaire"]
+    },
+    {
+      "id": "seaweed",
+      "name": "Algues",
+      "family": "Eau et milieux aquatiques",
+      "unitSingular": "botte",
+      "unitPlural": "bottes",
+      "weight": 2,
+      "uses": ["Engrais", "Pigments", "Préparations"]
+    },
+    {
+      "id": "bones",
+      "name": "Os",
+      "family": "Matières animales brutes",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 2,
+      "uses": ["Aiguilles", "Hameçons", "Petits outils"]
+    },
+    {
+      "id": "raw-hide",
+      "name": "Peau brute",
+      "family": "Matières animales brutes",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 1,
+      "uses": ["Cuir", "Sacs", "Protections"]
+    },
+    {
+      "id": "feathers",
+      "name": "Plumes",
+      "family": "Matières animales brutes",
+      "unitSingular": "pièce",
+      "unitPlural": "pièces",
+      "weight": 2,
+      "uses": ["Empennages", "Ornements"]
+    },
+    {
+      "id": "raw-wool",
+      "name": "Laine brute",
+      "family": "Matières animales brutes",
+      "unitSingular": "touffe",
+      "unitPlural": "touffes",
+      "weight": 1,
+      "uses": ["Fils", "Tissus", "Isolation"]
+    },
+    {
+      "id": "copper-ore",
+      "name": "Minerai de cuivre",
+      "family": "Minerais et combustibles naturels",
+      "unitSingular": "fragment",
+      "unitPlural": "fragments",
+      "weight": 2,
+      "uses": ["Cuivre fondu", "Bronze"]
+    },
+    {
+      "id": "tin-ore",
+      "name": "Minerai d’étain",
+      "family": "Minerais et combustibles naturels",
+      "unitSingular": "fragment",
+      "unitPlural": "fragments",
+      "weight": 1,
+      "uses": ["Bronze", "Alliages"]
+    },
+    {
+      "id": "iron-ore",
+      "name": "Minerai de fer",
+      "family": "Minerais et combustibles naturels",
+      "unitSingular": "fragment",
+      "unitPlural": "fragments",
+      "weight": 1,
+      "uses": ["Fer fondu", "Outils métalliques"]
+    },
+    {
+      "id": "coal",
+      "name": "Houille",
+      "family": "Minerais et combustibles naturels",
+      "unitSingular": "morceau",
+      "unitPlural": "morceaux",
+      "weight": 2,
+      "uses": ["Combustible", "Métallurgie"]
+    },
+    {
+      "id": "native-sulfur",
+      "name": "Soufre natif",
+      "family": "Minerais et combustibles naturels",
+      "unitSingular": "fragment",
+      "unitPlural": "fragments",
+      "weight": 1,
+      "uses": ["Pigments", "Procédés chimiques"]
+    }
+  ],
+  "discoveries": [
+    {
+      "id": "discovery-rope",
+      "itemId": "rope",
+      "recipeId": "make-rope",
+      "name": "Corde",
+      "bonusBp": 200,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "plant-fibers",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "discovery-flint-blade",
+      "itemId": "flint-blade",
+      "recipeId": "make-flint-blade",
+      "name": "Lame de silex",
+      "bonusBp": 200,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "flint",
+          "quantity": 1
+        },
+        {
+          "itemId": "branches",
+          "quantity": 1
+        },
+        {
+          "itemId": "plant-fibers",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "discovery-woven-basket",
+      "itemId": "woven-basket",
+      "recipeId": "make-woven-basket",
+      "name": "Panier tressé",
+      "bonusBp": 300,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "reeds",
+          "quantity": 4
+        },
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "discovery-primitive-hearth",
+      "itemId": "primitive-hearth",
+      "recipeId": "make-primitive-hearth",
+      "name": "Foyer primitif",
+      "bonusBp": 300,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 5
+        },
+        {
+          "itemId": "branches",
+          "quantity": 3
+        },
+        {
+          "itemId": "dry-grass",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "discovery-stone-pickaxe",
+      "itemId": "stone-pickaxe",
+      "recipeId": "make-stone-pickaxe",
+      "name": "Pioche en pierre",
+      "bonusBp": 500,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 3
+        },
+        {
+          "itemId": "branches",
+          "quantity": 2
+        },
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "discovery-stone-axe",
+      "itemId": "stone-axe",
+      "recipeId": "make-stone-axe",
+      "name": "Hache en pierre",
+      "bonusBp": 300,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 2
+        },
+        {
+          "itemId": "branches",
+          "quantity": 1
+        },
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "discovery-clay-pot",
+      "itemId": "clay-pot",
+      "recipeId": "make-clay-pot",
+      "name": "Pot en terre cuite",
+      "bonusBp": 300,
+      "requiredWorldRecipeIds": ["make-primitive-hearth"],
+      "inputs": [
+        {
+          "itemId": "clay",
+          "quantity": 3
+        },
+        {
+          "itemId": "fresh-water",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "discovery-primitive-kiln",
+      "itemId": "primitive-kiln",
+      "recipeId": "make-primitive-kiln",
+      "name": "Four primitif",
+      "bonusBp": 400,
+      "requiredWorldRecipeIds": ["make-primitive-hearth"],
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 5
+        },
+        {
+          "itemId": "clay",
+          "quantity": 4
+        },
+        {
+          "itemId": "branches",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "discovery-waterproof-container",
+      "itemId": "waterproof-container",
+      "recipeId": "make-waterproof-container",
+      "name": "Récipient étanche",
+      "bonusBp": 200,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "clay-pot",
+          "quantity": 1
+        },
+        {
+          "itemId": "resin",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "discovery-transport-sled",
+      "itemId": "transport-sled",
+      "recipeId": "make-transport-sled",
+      "name": "Traîneau de transport",
+      "bonusBp": 300,
+      "requiredWorldRecipeIds": [],
+      "inputs": [
+        {
+          "itemId": "wood",
+          "quantity": 4
+        },
+        {
+          "itemId": "vines",
+          "quantity": 2
+        },
+        {
+          "itemId": "rope",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
+}

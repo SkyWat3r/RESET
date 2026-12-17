@@ -1,0 +1,899 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "wood",
+      "version": 1,
+      "name": "Bois brut",
+      "description": "Usages prévus : planches, structures, traîneau.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "bûche",
+        "plural": "bûches"
+      },
+      "family": "Bois et matériaux forestiers",
+      "symbol": ""
+    },
+    {
+      "id": "branches",
+      "version": 1,
+      "name": "Branches",
+      "description": "Usages prévus : manches d’outils, foyer, supports.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Bois et matériaux forestiers",
+      "symbol": ""
+    },
+    {
+      "id": "bark",
+      "version": 1,
+      "name": "Écorce",
+      "description": "Usages prévus : cordages, récipients, isolation.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "morceau",
+        "plural": "morceaux"
+      },
+      "family": "Bois et matériaux forestiers",
+      "symbol": ""
+    },
+    {
+      "id": "resin",
+      "version": 1,
+      "name": "Résine naturelle",
+      "description": "Usages prévus : colle, étanchéité, torches.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "portion",
+        "plural": "portions"
+      },
+      "family": "Bois et matériaux forestiers",
+      "symbol": ""
+    },
+    {
+      "id": "stone",
+      "version": 1,
+      "name": "Pierre",
+      "description": "Usages prévus : outils, foyers, constructions.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "bloc",
+        "plural": "blocs"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "flint",
+      "version": 1,
+      "name": "Silex",
+      "description": "Usages prévus : lames, outils tranchants, allume-feu.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "éclat",
+        "plural": "éclats"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "clay",
+      "version": 1,
+      "name": "Argile",
+      "description": "Usages prévus : poterie, briques, four.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "motte",
+        "plural": "mottes"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "sand",
+      "version": 1,
+      "name": "Sable",
+      "description": "Usages prévus : verre, mortier, construction.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "portion",
+        "plural": "portions"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "gravel",
+      "version": 1,
+      "name": "Gravier",
+      "description": "Usages prévus : drainage, fondations.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "portion",
+        "plural": "portions"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "limestone",
+      "version": 1,
+      "name": "Calcaire",
+      "description": "Usages prévus : chaux, mortier, construction.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "bloc",
+        "plural": "blocs"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "quartz",
+      "version": 1,
+      "name": "Quartz",
+      "description": "Usages prévus : abrasifs, outils de précision, verre.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "cristal",
+        "plural": "cristaux"
+      },
+      "family": "Roches et sols",
+      "symbol": ""
+    },
+    {
+      "id": "plant-fibers",
+      "version": 1,
+      "name": "Fibres végétales",
+      "description": "Usages prévus : cordes, fils, paniers.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "botte",
+        "plural": "bottes"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "reeds",
+      "version": 1,
+      "name": "Roseaux",
+      "description": "Usages prévus : paniers, nattes, toitures.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "tige",
+        "plural": "tiges"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "dry-grass",
+      "version": 1,
+      "name": "Herbes sèches naturelles",
+      "description": "Usages prévus : allume-feu, paillasse, isolation.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "botte",
+        "plural": "bottes"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "vines",
+      "version": 1,
+      "name": "Lianes",
+      "description": "Usages prévus : liens, pièges, attaches.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "wild-seeds",
+      "version": 1,
+      "name": "Graines sauvages",
+      "description": "Usages prévus : semis, farine, préparation alimentaire.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "poignée",
+        "plural": "poignées"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "wild-berries",
+      "version": 1,
+      "name": "Baies sauvages",
+      "description": "Usages prévus : nourriture préparée, teintures.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "poignée",
+        "plural": "poignées"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "mushrooms",
+      "version": 1,
+      "name": "Champignons",
+      "description": "Usages prévus : nourriture préparée, pigments.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "aromatic-plants",
+      "version": 1,
+      "name": "Plantes aromatiques",
+      "description": "Usages prévus : infusions, préparations, teintures.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "botte",
+        "plural": "bottes"
+      },
+      "family": "Végétaux sauvages",
+      "symbol": ""
+    },
+    {
+      "id": "fresh-water",
+      "version": 1,
+      "name": "Eau douce",
+      "description": "Usages prévus : poterie, préparations, agriculture.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "litre",
+        "plural": "litres"
+      },
+      "family": "Eau et milieux aquatiques",
+      "symbol": ""
+    },
+    {
+      "id": "raw-salt",
+      "version": 1,
+      "name": "Sel brut",
+      "description": "Usages prévus : conservation, saumure.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "portion",
+        "plural": "portions"
+      },
+      "family": "Eau et milieux aquatiques",
+      "symbol": ""
+    },
+    {
+      "id": "shells",
+      "version": 1,
+      "name": "Coquillages",
+      "description": "Usages prévus : parures, outils, poudre calcaire.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Eau et milieux aquatiques",
+      "symbol": ""
+    },
+    {
+      "id": "seaweed",
+      "version": 1,
+      "name": "Algues",
+      "description": "Usages prévus : engrais, pigments, préparations.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "botte",
+        "plural": "bottes"
+      },
+      "family": "Eau et milieux aquatiques",
+      "symbol": ""
+    },
+    {
+      "id": "bones",
+      "version": 1,
+      "name": "Os",
+      "description": "Usages prévus : aiguilles, hameçons, petits outils.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Matières animales brutes",
+      "symbol": ""
+    },
+    {
+      "id": "raw-hide",
+      "version": 1,
+      "name": "Peau brute",
+      "description": "Usages prévus : cuir, sacs, protections.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Matières animales brutes",
+      "symbol": ""
+    },
+    {
+      "id": "feathers",
+      "version": 1,
+      "name": "Plumes",
+      "description": "Usages prévus : empennages, ornements.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "pièce",
+        "plural": "pièces"
+      },
+      "family": "Matières animales brutes",
+      "symbol": ""
+    },
+    {
+      "id": "raw-wool",
+      "version": 1,
+      "name": "Laine brute",
+      "description": "Usages prévus : fils, tissus, isolation.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "touffe",
+        "plural": "touffes"
+      },
+      "family": "Matières animales brutes",
+      "symbol": ""
+    },
+    {
+      "id": "copper-ore",
+      "version": 1,
+      "name": "Minerai de cuivre",
+      "description": "Usages prévus : cuivre fondu, bronze.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "fragment",
+        "plural": "fragments"
+      },
+      "family": "Minerais et combustibles naturels",
+      "symbol": ""
+    },
+    {
+      "id": "tin-ore",
+      "version": 1,
+      "name": "Minerai d’étain",
+      "description": "Usages prévus : bronze, alliages.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "fragment",
+        "plural": "fragments"
+      },
+      "family": "Minerais et combustibles naturels",
+      "symbol": ""
+    },
+    {
+      "id": "iron-ore",
+      "version": 1,
+      "name": "Minerai de fer",
+      "description": "Usages prévus : fer fondu, outils métalliques.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "fragment",
+        "plural": "fragments"
+      },
+      "family": "Minerais et combustibles naturels",
+      "symbol": ""
+    },
+    {
+      "id": "coal",
+      "version": 1,
+      "name": "Houille",
+      "description": "Usages prévus : combustible, métallurgie.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "morceau",
+        "plural": "morceaux"
+      },
+      "family": "Minerais et combustibles naturels",
+      "symbol": ""
+    },
+    {
+      "id": "native-sulfur",
+      "version": 1,
+      "name": "Soufre natif",
+      "description": "Usages prévus : pigments, procédés chimiques.",
+      "category": "Ressource",
+      "unit": "pièce",
+      "displayUnit": {
+        "singular": "fragment",
+        "plural": "fragments"
+      },
+      "family": "Minerais et combustibles naturels",
+      "symbol": ""
+    },
+    {
+      "id": "rope",
+      "version": 1,
+      "name": "Corde",
+      "description": "Première fabrication mondiale : +2 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Matériau",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "flint-blade",
+      "version": 1,
+      "name": "Lame de silex",
+      "description": "Première fabrication mondiale : +2 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "woven-basket",
+      "version": 1,
+      "name": "Panier tressé",
+      "description": "Première fabrication mondiale : +3 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "primitive-hearth",
+      "version": 1,
+      "name": "Foyer primitif",
+      "description": "Première fabrication mondiale : +3 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Installation",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "stone-pickaxe",
+      "version": 1,
+      "name": "Pioche en pierre",
+      "description": "Première fabrication mondiale : +5 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "stone-axe",
+      "version": 1,
+      "name": "Hache en pierre",
+      "description": "Première fabrication mondiale : +3 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "clay-pot",
+      "version": 1,
+      "name": "Pot en terre cuite",
+      "description": "Première fabrication mondiale : +3 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "primitive-kiln",
+      "version": 1,
+      "name": "Four primitif",
+      "description": "Première fabrication mondiale : +4 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Installation",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "waterproof-container",
+      "version": 1,
+      "name": "Récipient étanche",
+      "description": "Première fabrication mondiale : +2 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    },
+    {
+      "id": "transport-sled",
+      "version": 1,
+      "name": "Traîneau de transport",
+      "description": "Première fabrication mondiale : +3 % de ressources pour les prochaines explorations de tous les joueurs.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": ""
+    }
+  ],
+  "recipes": [
+    {
+      "id": "make-rope",
+      "version": 1,
+      "name": "Fabriquer : Corde",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "plant-fibers",
+          "quantity": 3
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Tressage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-flint-blade",
+      "version": 1,
+      "name": "Fabriquer : Lame de silex",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "flint",
+          "quantity": 1
+        },
+        {
+          "itemId": "branches",
+          "quantity": 1
+        },
+        {
+          "itemId": "plant-fibers",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "flint-blade",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Assemblage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-woven-basket",
+      "version": 1,
+      "name": "Fabriquer : Panier tressé",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "reeds",
+          "quantity": 4
+        },
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "woven-basket",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Tressage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-primitive-hearth",
+      "version": 1,
+      "name": "Fabriquer : Foyer primitif",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 5
+        },
+        {
+          "itemId": "branches",
+          "quantity": 3
+        },
+        {
+          "itemId": "dry-grass",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "primitive-hearth",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Assemblage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-stone-pickaxe",
+      "version": 1,
+      "name": "Fabriquer : Pioche en pierre",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 3
+        },
+        {
+          "itemId": "branches",
+          "quantity": 2
+        },
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "stone-pickaxe",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Assemblage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-stone-axe",
+      "version": 1,
+      "name": "Fabriquer : Hache en pierre",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 2
+        },
+        {
+          "itemId": "branches",
+          "quantity": 1
+        },
+        {
+          "itemId": "rope",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "stone-axe",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Assemblage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-clay-pot",
+      "version": 1,
+      "name": "Fabriquer : Pot en terre cuite",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "clay",
+          "quantity": 3
+        },
+        {
+          "itemId": "fresh-water",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "clay-pot",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Façonnage et cuisson",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": ["make-primitive-hearth"],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-primitive-kiln",
+      "version": 1,
+      "name": "Fabriquer : Four primitif",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "stone",
+          "quantity": 5
+        },
+        {
+          "itemId": "clay",
+          "quantity": 4
+        },
+        {
+          "itemId": "branches",
+          "quantity": 3
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "primitive-kiln",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Construction",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": ["make-primitive-hearth"],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-waterproof-container",
+      "version": 1,
+      "name": "Fabriquer : Récipient étanche",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "clay-pot",
+          "quantity": 1
+        },
+        {
+          "itemId": "resin",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "waterproof-container",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Étanchéification",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-transport-sled",
+      "version": 1,
+      "name": "Fabriquer : Traîneau de transport",
+      "description": "Recette simplifiée issue du document Exploration V1. Équilibrage à tester.",
+      "inputs": [
+        {
+          "itemId": "wood",
+          "quantity": 4
+        },
+        {
+          "itemId": "vines",
+          "quantity": 2
+        },
+        {
+          "itemId": "rope",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": "transport-sled",
+          "quantity": 1
+        }
+      ],
+      "machineId": null,
+      "process": "Assemblage",
+      "technologyIds": [],
+      "requiredWorldRecipeIds": [],
+      "energyKj": null,
+      "durationSeconds": null,
+      "yieldPercent": null,
+      "status": "draft",
+      "sources": []
+    }
+  ],
+  "machines": [],
+  "technologies": [],
+  "projects": [
+    {
+      "id": "first-kiln",
+      "name": "Le premier four",
+      "description": "Construire un four primitif pour déclencher une découverte collective de +4 % sur les explorations. La première fabrication mondiale du foyer est un prérequis.",
+      "category": "Infrastructure",
+      "requirements": [
+        {
+          "itemId": "stone",
+          "quantity": 5
+        },
+        {
+          "itemId": "clay",
+          "quantity": 4
+        },
+        {
+          "itemId": "branches",
+          "quantity": 3
+        }
+      ]
+    }
+  ]
+}

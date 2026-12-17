@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "wood",
+      "version": 1,
+      "name": "Bois",
+      "description": "La première matière de votre reconstruction. Une ressource de base aux nombreux usages.",
+      "category": "Ressource",
+      "unit": "mg",
+      "symbol": "wood"
+    },
+    {
+      "id": "stone",
+      "version": 1,
+      "name": "Pierre",
+      "description": "Une ressource brute pour les premiers outils et les premières constructions.",
+      "category": "Ressource",
+      "unit": "mg",
+      "symbol": "stone"
+    },
+    {
+      "id": "clay",
+      "version": 1,
+      "name": "Argile",
+      "description": "Une matière modelable pour préparer les premiers ouvrages de la communauté.",
+      "category": "Ressource",
+      "unit": "mg",
+      "symbol": "clay"
+    },
+    {
+      "id": "plank",
+      "version": 1,
+      "name": "Planche",
+      "description": "Une première transformation du bois, à la base de nombreuses constructions.",
+      "category": "Matériau",
+      "unit": "pièce",
+      "symbol": "plank"
+    },
+    {
+      "id": "tool",
+      "version": 1,
+      "name": "Outil primitif",
+      "description": "Le début d'un atelier. Un outil simple pour rendre possibles les transformations suivantes.",
+      "category": "Outil",
+      "unit": "pièce",
+      "symbol": "tool"
+    },
+    {
+      "id": "brick",
+      "version": 1,
+      "name": "Brique",
+      "description": "Un matériau de construction pour les premiers équipements collectifs.",
+      "category": "Matériau",
+      "unit": "pièce",
+      "symbol": "brick"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "make-plank",
+      "version": 1,
+      "name": "Débiter une planche",
+      "description": "Une transformation élémentaire pour passer de la ressource brute à un matériau de construction.",
+      "inputs": [{ "itemId": "wood", "quantity": 1000000 }],
+      "outputs": [{ "itemId": "plank", "quantity": 1 }],
+      "machineId": null,
+      "process": "Travail manuel",
+      "technologyIds": ["woodworking"],
+      "energyKj": 0,
+      "durationSeconds": 30,
+      "yieldPercent": 100,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-tool",
+      "version": 1,
+      "name": "Assembler un outil",
+      "description": "Associer les premières ressources pour équiper votre atelier.",
+      "inputs": [
+        { "itemId": "wood", "quantity": 500000 },
+        { "itemId": "stone", "quantity": 250000 }
+      ],
+      "outputs": [{ "itemId": "tool", "quantity": 1 }],
+      "machineId": null,
+      "process": "Assemblage",
+      "technologyIds": ["woodworking"],
+      "energyKj": 0,
+      "durationSeconds": 60,
+      "yieldPercent": 100,
+      "status": "draft",
+      "sources": []
+    },
+    {
+      "id": "make-brick",
+      "version": 1,
+      "name": "Façonner une brique",
+      "description": "Préparer un élément de construction pour les premiers ouvrages.",
+      "inputs": [{ "itemId": "clay", "quantity": 1000000 }],
+      "outputs": [{ "itemId": "brick", "quantity": 1 }],
+      "machineId": "workbench",
+      "process": "Façonnage",
+      "technologyIds": ["building"],
+      "energyKj": 0,
+      "durationSeconds": 90,
+      "yieldPercent": 100,
+      "status": "draft",
+      "sources": []
+    }
+  ],
+  "machines": [
+    {
+      "id": "workbench",
+      "name": "Établi",
+      "description": "Un premier espace de travail pour organiser les transformations de matériaux."
+    }
+  ],
+  "technologies": [
+    {
+      "id": "woodworking",
+      "name": "Travail des matériaux",
+      "description": "Transformer le bois et la pierre en premiers outils.",
+      "prerequisites": []
+    },
+    {
+      "id": "building",
+      "name": "Construction",
+      "description": "Assembler les premiers équipements partagés.",
+      "prerequisites": ["woodworking"]
+    },
+    {
+      "id": "metallurgy",
+      "name": "Métallurgie",
+      "description": "Ouvrir de nouvelles possibilités avec les métaux.",
+      "prerequisites": ["building"]
+    },
+    {
+      "id": "electricity",
+      "name": "Électricité",
+      "description": "Faire le premier pas vers un moteur collectif.",
+      "prerequisites": ["metallurgy"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "first-kiln",
+      "name": "Le premier four",
+      "description": "Une première infrastructure commune. Réunir des matériaux, assembler un équipement et ouvrir ensemble la voie aux prochaines découvertes.",
+      "category": "Infrastructure",
+      "requirements": [
+        { "itemId": "brick", "quantity": 20 },
+        { "itemId": "stone", "quantity": 10000000 }
+      ]
+    },
+    {
+      "id": "shared-workshop",
+      "name": "Un atelier pour tous",
+      "description": "Préparer un lieu de fabrication partagé pour accueillir les premiers projets de la civilisation.",
+      "category": "Communauté",
+      "requirements": [
+        { "itemId": "plank", "quantity": 12 },
+        { "itemId": "tool", "quantity": 3 }
+      ]
+    }
+  ]
+}

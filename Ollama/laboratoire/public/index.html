@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RESET — Laboratoire</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <header class="topbar">
+      <a class="brand" href="/">RESET <span>LABORATOIRE</span></a>
+      <form id="goal-form">
+        <label for="goal">Objectif de recherche</label>
+        <div>
+          <input id="goal" maxlength="120" value="Téléphone mobile" required /><button
+            id="goal-save"
+          >
+            Changer
+          </button>
+        </div>
+      </form>
+      <div class="controls">
+        <span id="connection" class="connection">Connexion…</span
+        ><button id="start" class="primary">Démarrer</button
+        ><button id="pause" disabled>Pause</button
+        ><a class="button export" href="/api/export">Exporter la base</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="heading">
+        <div>
+          <span class="eyebrow">EXPLORATION TECHNOLOGIQUE</span>
+          <h1 id="page-title">Téléphone mobile</h1>
+        </div>
+        <div class="phase-box">
+          <span id="running-dot" class="dot"></span>
+          <div>
+            <strong id="run-label">Connexion…</strong
+            ><span id="phase" role="status">Lecture de la base locale…</span>
+          </div>
+          <button id="current" class="text-button">Voir l’objet en cours</button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <section class="metrics" aria-label="Statistiques du graphe">
+        <button class="metric" data-status="all">
+          <span>Objets liés</span><strong id="count-nodes">—</strong
+          ><small><span id="count-links">—</span> liens de dépendance</small>
+        </button>
+        <button class="metric" data-status="done">
+          <span>Étudiés par l’IA</span><strong id="count-done">—</strong
+          ><small>Une proposition enregistrée</small>
+        </button>
+        <button class="metric" data-status="processing">
+          <span>En cours</span><strong id="count-processing">—</strong
+          ><small id="current-name">Aucune tâche active</small>
+        </button>
+        <button class="metric" data-status="pending">
+          <span>À étudier</span><strong id="count-pending">—</strong
+          ><small>Dans la file de recherche</small>
+        </button>
+        <button class="metric warning" data-status="blocked">
+          <span>À revoir</span><strong id="count-blocked">—</strong
+          ><small>Blocages et propositions refusées</small>
+        </button>
+        <button class="metric" data-evidence="documente">
+          <span>Appui documentaire</span><strong id="count-cited">—</strong
+          ><small>Un extrait retrouvé, à vérifier</small>
+        </button>
+      </section>
+      <section id="researchers" class="researchers" aria-label="Chercheurs locaux"></section>
+      <div class="section-line">
+        <span>Vue de la recherche</span
+        ><button
+          id="toggle-insights"
+          class="text-button"
+          aria-expanded="true"
+          aria-controls="insights"
+        >
+          Masquer les graphiques
+        </button>
+      </div>
+      <section id="insights" class="insights" aria-label="Progression et activité">
+        <article class="insight coverage-card">
+          <h2>Couverture de la file connue</h2>
+          <div class="coverage-value">
+            <strong id="coverage">—</strong><span>des objets traités ou déjà au catalogue</span>
+          </div>
+          <div
+            id="coverage-bar"
+            class="coverage-bar"
+            role="img"
+            aria-label="Répartition des états"
+          ></div>
+          <div id="coverage-legend" class="coverage-legend"></div>
+          <p>Le graphe grandit encore. Ce taux ne mesure pas l’avancement du téléphone complet.</p>
+        </article>
+        <article class="insight history-card">
+          <div class="chart-heading">
+            <h2>Les dernières 24 heures</h2>
+            <label class="sr-only" for="chart-mode">Graphique d’activité</label
+            ><select id="chart-mode">
+              <option value="growth">Objets connus</option>
+              <option value="work">Études et erreurs</option>
+            </select>
+          </div>
+          <div id="history-chart" class="history-chart"></div>
+          <div id="history-caption" class="chart-caption">Chargement de l’historique…</div>
+          <details class="chart-data">
+            <summary>Données du graphique</summary>
+            <div id="history-table"></div>
+          </details>
+        </article>
+        <article class="insight composition-card">
+          <h2>Ce que contient le graphe</h2>
+          <div id="kind-bars" class="kind-bars"></div>
+          <div class="technical-stats">
+            <span><strong id="max-depth">—</strong> niveaux</span
+            ><span><strong id="count-machines">—</strong> machines / outils</span
+            ><span><strong id="count-bases">—</strong> bases naturelles V1</span>
+          </div>
+        </article>
+      </section>
+      <section class="explorer" aria-label="Explorateur du graphe">
+        <div class="explorer-head">
+          <div class="tabs" role="tablist" aria-label="Vues du laboratoire">
+            <button
+              id="tab-map"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-map"
+              data-view="map"
+            >
+              Arbre</button
+            ><button
+              id="tab-table"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-table"
+              data-view="table"
+              tabindex="-1"
+            >
+              Objets</button
+            ><button
+              id="tab-log"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-log"
+              data-view="log"
+              tabindex="-1"
+            >
+              Journal
+            </button>
+          </div>
+          <span id="visible-count" class="visible-count"></span>
+        </div>
+        <div class="filterbar">
+          <label class="sr-only" for="search">Trouver un objet</label
+          ><input id="search" type="search" placeholder="Rechercher un objet, une machine…" /><label
+            class="sr-only"
+            for="filter-status"
+            >État des objets</label
+          ><select id="filter-status">
+            <option value="all">Tous les états</option>
+            <option value="done">Étudiés par l’IA</option>
+            <option value="treated">Traités ou au catalogue</option>
+            <option value="base">Bases et recettes V1</option>
+            <option value="processing">En cours</option>
+            <option value="pending">À étudier</option>
+            <option value="blocked">À revoir</option>
+            <option value="raw">Bases naturelles V1</option>
+            <option value="catalogue">Recettes V1</option></select
+          ><label class="sr-only" for="filter-kind">Type d’objet</label
+          ><select id="filter-kind">
+            <option value="all">Tous les types</option>
+            <option value="resource">Ressources</option>
+            <option value="material">Matériaux</option>
+            <option value="component">Composants</option>
+            <option value="tool">Outils</option>
+            <option value="machine">Machines</option>
+            <option value="energy">Énergie</option>
+            <option value="knowledge">Savoirs / services</option></select
+          ><label class="sr-only" for="filter-evidence">Appui documentaire</label
+          ><select id="filter-evidence">
+            <option value="all">Tous les appuis</option>
+            <option value="documente">Extrait retrouvé</option>
+            <option value="hypothese">Hypothèse IA</option>
+            <option value="catalogue">Catalogue V1</option></select
+          ><label class="check"><input id="pins-only" type="checkbox" /> Épinglés</label
+          ><button id="reset-filters" class="text-button">Réinitialiser</button>
+        </div>
+        <div class="explorer-body">
+          <div class="views">
+            <section id="panel-map" class="map-panel" role="tabpanel" aria-labelledby="tab-map">
+              <div class="map-toolbar">
+                <div class="map-options">
+                  <label class="sr-only" for="scope">Portée de l’arbre</label
+                  ><select id="scope">
+                    <option value="overview">Depuis l’objectif</option>
+                    <option value="branch">Branche sélectionnée</option>
+                    <option value="neighbors">Liens directs</option>
+                    <option value="all">Graphe complet</option></select
+                  ><label class="sr-only" for="depth">Niveaux affichés</label
+                  ><select id="depth">
+                    <option value="1" selected>1 niveau</option>
+                    <option value="2">2 niveaux</option>
+                    <option value="3">3 niveaux</option>
+                    <option value="4">4 niveaux</option>
+                    <option value="6">6 niveaux</option>
+                    <option value="8">8 niveaux</option></select
+                  ><button id="collapse-all">Replier</button
+                  ><label class="check"><input id="follow" type="checkbox" /> Suivre l’IA</label>
+                </div>
+                <div class="map-actions">
+                  <button id="replay-open">Rejouer les découvertes</button>
+                  <label class="sr-only" for="link-mode">Densité des liens</label
+                  ><select id="link-mode">
+                    <option value="light">Liens allégés ×12</option>
+                    <option value="selection">Liens de la sélection</option>
+                    <option value="all">Tous les liens</option>
+                  </select>
+                  <label class="sr-only" for="color-mode">Couleur des objets</label
+                  ><select id="color-mode">
+                    <option value="kind">Couleurs : types</option>
+                    <option value="status">Couleurs : états</option></select
+                  ><button id="fullscreen">Plein écran</button
+                  ><button id="save-png">Image PNG</button>
+                </div>
+              </div>
+              <nav
+                id="breadcrumb"
+                class="breadcrumb"
+                aria-label="Chemin vers l’objet sélectionné"
+              ></nav>
+              <p id="link-summary" class="link-summary"></p>
+              <section
+                id="replay-controls"
+                class="replay-controls"
+                aria-label="Relecture des découvertes"
+                hidden
+              >
+                <div class="replay-heading">
+                  <strong>Les découvertes, dans l’ordre</strong
+                  ><span
+                    >Première rencontre dans l’objectif · liens actuels · temps morts
+                    raccourcis</span
+                  >
+                </div>
+                <div class="replay-actions">
+                  <button id="replay-toggle">Suspendre</button
+                  ><button id="replay-restart">Recommencer</button>
+                  <label for="replay-duration">Durée</label
+                  ><select id="replay-duration">
+                    <option value="15">15 s</option>
+                    <option value="30" selected>30 s</option>
+                    <option value="60">1 min</option>
+                    <option value="120">2 min</option>
+                  </select>
+                  <button id="replay-close" class="text-button">Quitter la relecture</button>
+                </div>
+                <label for="replay-seek" class="sr-only">Avancement de la relecture</label
+                ><input id="replay-seek" type="range" min="0" max="1000" value="0" />
+                <div class="replay-caption">
+                  <output id="replay-count" aria-live="off"></output
+                  ><span id="replay-current"></span><time id="replay-date"></time>
+                </div>
+              </section>
+              <div id="map-stage" class="map-stage">
+                <canvas
+                  id="graph"
+                  tabindex="0"
+                  aria-label="Arbre interactif : glisser pour déplacer, molette pour zoomer, Home pour recadrer, Échap ou clic dans le vide pour désélectionner. Les objets sont aussi accessibles dans la vue Objets."
+                ></canvas>
+                <div id="graph-tooltip" class="graph-tooltip" hidden></div>
+                <div id="map-empty" class="map-empty" hidden>
+                  Aucun objet ne correspond à ces filtres.
+                </div>
+                <div class="map-tools">
+                  <button id="zoom-out" aria-label="Réduire le zoom">−</button
+                  ><span id="zoom-value">100 %</span
+                  ><button id="zoom-in" aria-label="Augmenter le zoom">+</button
+                  ><button id="fit">Tout voir</button><button id="root-focus">Objectif</button>
+                </div>
+                <div class="minimap-wrap">
+                  <canvas id="minimap" aria-label="Mini-carte de la portion affichée"></canvas
+                  ><span>Mini-carte · Cliquer pour se déplacer</span>
+                </div>
+              </div>
+              <div
+                id="map-legend"
+                class="map-legend"
+                aria-label="Légende des familles et filtres"
+              ></div>
+            </section>
+            <section id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+              <div class="list-toolbar">
+                <h2>Les objets du graphe</h2>
+                <label for="sort">Trier</label
+                ><select id="sort">
+                  <option value="name">Nom</option>
+                  <option value="recent">Modification récente</option>
+                  <option value="dependencies">Nombre de besoins</option>
+                  <option value="status">État</option>
+                </select>
+              </div>
+              <div class="table-scroll">
+                <table class="objects-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Objet</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">État</th>
+                      <th scope="col">Besoins</th>
+                      <th scope="col">Documentation</th>
+                    </tr>
+                  </thead>
+                  <tbody id="objects-body"></tbody>
+                </table>
+              </div>
+              <div id="list-empty" class="empty-message" hidden>Aucun objet correspondant.</div>
+              <div class="pagination">
+                <button id="prev-page">Précédent</button><span id="page-count"></span
+                ><button id="next-page">Suivant</button>
+              </div>
+            </section>
+            <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+              <div class="list-toolbar">
+                <h2>Journal de recherche</h2>
+                <label for="log-level">Afficher</label
+                ><select id="log-level">
+                  <option value="all">Tout le journal</option>
+                  <option value="error">Erreurs</option>
+                  <option value="warning">Points à revoir</option>
+                  <option value="info">Étapes enregistrées</option>
+                </select>
+              </div>
+              <div id="blocker-summary" class="blocker-summary"></div>
+              <ol id="events" class="events"></ol>
+              <p class="journal-note">
+                Les 200 derniers événements conservés liés à cet objectif, avec les événements
+                généraux du moteur.
+              </p>
+            </section>
+          </div>
+          <aside class="inspector" aria-label="Fiche sélectionnée">
+            <div class="inspector-toolbar">
+              <button id="back" class="text-button" disabled>← Précédent</button
+              ><button id="pin" class="text-button" aria-pressed="false">Épingler</button
+              ><button id="copy-link" class="text-button">Copier le lien</button>
+            </div>
+            <section id="detail">
+              <p class="muted">
+                Sélectionnez un objet pour voir ses besoins et les documents consultés.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <details class="settings">
+        <summary>Réglages du moteur et fonctionnement</summary>
+        <div class="settings-grid">
+          <div>
+            <label class="check"
+              ><input id="online" type="checkbox" checked /> Rechercher sur Wikipédia</label
+            >
+            <p>
+              Deux passages du même modèle local : conception puis relecture. Les résultats restent
+              des propositions. Aucun entraînement automatique ni publication dans le jeu.
+            </p>
+            <p>
+              Les limites et la cadence peuvent être enregistrées pendant la recherche. Une branche
+              déjà bloquée reste à relancer depuis sa fiche.
+            </p>
+          </div>
+          <form id="settings-form">
+            <label for="workerCount">Chercheurs simultanés</label
+            ><select id="workerCount">
+              <option value="1">1 chercheur</option>
+              <option value="2" selected>2 chercheurs</option>
+            </select>
+            <label for="interval">Pause entre deux objets</label
+            ><select id="interval">
+              <option value="3000">3 secondes</option>
+              <option value="12000" selected>12 secondes</option>
+              <option value="30000">30 secondes</option>
+              <option value="60000">1 minute</option></select
+            ><label for="maxNodes">Limite d’objets</label
+            ><input id="maxNodes" type="number" min="100" max="5000" value="1500" /><label
+              for="maxDepth"
+              >Profondeur maximale</label
+            ><input id="maxDepth" type="number" min="5" max="40" value="22" /><button type="submit">
+              Enregistrer</button
+            ><span id="settings-saved" role="status"></span>
+          </form>
+          <p>
+            Le nombre de chercheurs se change en pause. La cadence et les autres limites restent
+            modifiables en cours de recherche.
+          </p>
+        </div>
+        <p id="database" class="database"></p>
+      </details>
+      <footer>
+        <span>RESET / Laboratoire local</span
+        ><span>Étudié ≠ fabriqué · Extrait retrouvé ≠ recette validée</span
+        ><span id="updated-at"></span>
+      </footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
